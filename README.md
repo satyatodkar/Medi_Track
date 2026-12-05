@@ -1,411 +1,294 @@
-# MediTrack
+# 💊 MediTrack
 
-MediTrack is a medicine reminder and tracking app built by wrapping the
-MediTrack website in a native Android shell using **Capacitor**. It is
-designed to help patients and caregivers organize medicines, schedules,
-stock, expiry dates, prescriptions, and dose history.
+**Medicine reminders, stock tracking and dose history for patients and caregivers.**
+A website wrapped in a native Android shell with **Capacitor**.
 
-This README describes the current prototype and the additional features
-requested for the next version. Features marked **Planned** are
-requirements for a future implementation; they should not be treated as
-available until they have been built and tested.
+![Status](https://img.shields.io/badge/status-prototype-orange)
+![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
+![Built with](https://img.shields.io/badge/built%20with-Capacitor-119EFF?logo=capacitor&logoColor=white)
+![Notifications](https://img.shields.io/badge/reminders-local%20(no%20server)-blue)
 
-## Current features
+[✨ Features](#-current-features) · [🗺️ Roadmap](#%EF%B8%8F-roadmap) · [📱 Build APK](#-build-an-apk-no-android-studio) · [🤖 Ask AI setup](#-enable-in-app-ask-ai-optional) · [⚠️ Safety](#%EF%B8%8F-limitations--safety) · [🎬 Demo](#-5-minute-demo)
 
-### Patient and caregiver management
+> [!WARNING]
+> This is a **prototype**. Use **fictional test data only**, and do not rely on it as the only reminder for important medicines.
 
--   Multiple patient profiles on one phone (for example, a caregiver
-    managing parents).
--   Patient switcher, with separate medicines and history for each
-    patient.
--   Reminders identify the patient, for example:
-    `Asha: Metformin 500 mg · 8:00 AM`.
--   Patient profile includes a caregiver / emergency contact with
-    tap-to-call.
--   Caregiver details can be edited at any time.
--   **Send update to caregiver** opens WhatsApp or the SMS app with
-    today's summary already written (taken / missed / still to take /
-    low stock / expiring).
--   Missed-dose notifications and missed rows in Today's schedule
-    include a **Tell caregiver** button.
--   Messages are sent from the patient's own WhatsApp account or SIM. A
-    person must review and tap Send; updates are not sent automatically.
+**Status key:** ✅ Built · 🟡 Partly built · 🔲 Planned (not available until built and tested)
 
-### Dashboard and medicine management
+---
 
--   Dashboard shows doses taken today, next reminder, low/out-of-stock
-    count, expiring/expired count, and a **Today's schedule** list.
--   Schedule statuses include Taken, Due, Missed, and Upcoming.
--   Add, edit, refill, and remove medicines.
--   Separate fields for medicine quantity and dose.
--   Start date and expiry date.
--   Up to 6 reminder times per day.
--   Food instructions: before food, after food, with food, empty
-    stomach, or bedtime.
--   Doctor / clinic name and additional notes.
--   Prescription photo or PDF for each medicine.
--   Prescription photos are resized and stored on the device and can be
-    viewed in the app.
--   PDF prescriptions are stored, but cannot currently be previewed
-    inside the Android app.
--   Mark doses as taken. Each scheduled dose can only be recorded once.
--   Undo a dose recorded today.
--   Remaining quantity decreases when a dose is marked as taken.
--   History includes taken, missed (calculated from the schedule), and
-    refill records.
--   History filters by medicine, status, and period, plus an adherence
-    percentage.
+## 🧭 At a glance
 
-### Local notifications
+| Area | Status | Notes |
+|---|:---:|---|
+| Patients & caregivers | ✅ | Multiple profiles, caregiver updates via WhatsApp/SMS |
+| Dashboard & medicines | ✅ | Schedule, refill, prescriptions, history & adherence |
+| Local notifications | ✅ | Works offline, survives restart |
+| Backup & restore | ✅ | One JSON file, share sheet |
+| Emergency & nearby help | 🟡 | Dialer/Maps shortcuts only; in-app map & doctor search planned |
+| Ask AI (Gemini) | 🟡 | Works with a build-time key; secure backend planned |
+| Spoken reminders (TTS) | 🔲 | Android + browser |
+| Appearance & accessibility | ✅ | Light/dark, text size, bottom sheets |
+| PIN lock | ❌ | Removed — app opens directly |
 
-Android reminders are scheduled on the phone using the Capacitor Local
-Notifications plugin. No notification server is required for these local
-reminders.
+---
 
--   Dose reminder at each scheduled time, with sound and vibration. The
-    title shows the medicine name and time; the text shows the dose,
-    instructions, and a short friendly message.
--   Reminder sound can be chosen in Settings. The default is **Voice**: a
-    short chime, then a spoken *"Medicine time. Please take your
-    medicine."* It plays even when the app is closed or the phone is
-    locked. The other choices are gentle chime, loud alert, or the
-    phone's default notification sound.
--   The voice recording is `public/sounds/meditrack_voice.wav` (made
-    with a computer voice). To use your own recording, replace that file
-    with a WAV of the same name (mono, about 5 seconds) and rebuild.
--   Notification actions: **Mark as taken** and **Snooze 10 min**.
--   Missed-dose follow-up 30 minutes later if the dose has not been
-    marked as taken.
--   Low-stock alert when 3 days or less of medicine remain.
--   Out-of-stock alert; the last dose in stock also prompts the user to
-    refill.
--   Expiry alerts at 9:00 AM: 7 days before expiry, 1 day before expiry,
-    and on the expiry date.
--   Exact alarms (`USE_EXACT_ALARM`) for reminders on supported Android
-    versions.
--   **Send test notification** button.
--   Reminder schedules are restored after a phone restart.
--   Reminders are scheduled up to 30 days ahead. The schedule may be
-    shorter when many medicines are configured, to stay within Android
-    alarm limits.
--   Reminders are refreshed whenever the app is opened.
+## ✨ Current features
 
-### Backup and restore
+<details>
+<summary><b>👨‍👩‍👧 Patients &amp; caregivers</b></summary>
 
--   Export one backup file containing all patients, medicines, history,
-    and prescription files.
--   Share the backup through the Android share sheet (for example,
-    Google Drive, WhatsApp, or email).
--   Restore a backup on the first screen of a new phone.
--   **Reset all data** clears the app data for a fresh demo.
+- Multiple patient profiles on one phone, with a patient switcher and separate medicines/history for each.
+- Reminders name the patient, e.g. `Asha: Metformin 500 mg · 8:00 AM`.
+- Caregiver / emergency contact with tap-to-call; editable any time.
+- **Send update to caregiver** opens WhatsApp or SMS with today's summary pre-written (taken / missed / still to take / low stock / expiring).
+- Missed-dose notifications and missed rows in *Today's schedule* have a **Tell caregiver** button.
+- Messages go from the patient's own WhatsApp/SIM, and **a person must review and tap Send**. Nothing is sent automatically.
+</details>
 
-### Emergency and nearby help
+<details>
+<summary><b>📊 Dashboard &amp; medicines</b></summary>
 
--   One-tap **Call ambulance (108)**, **Nearest hospital**, **Nearest
-    pharmacy** (opens a Google Maps search near the user), and **Call
-    caregiver**.
--   These buttons open the phone's dialer or maps app. The in-app map,
-    list, and doctor search described under *Nearby hospitals, clinics,
-    and doctors* below are not built yet.
+- Dashboard: doses taken today, next reminder, low/out-of-stock count, expiring/expired count, and **Today's schedule** (Taken / Due / Missed / Upcoming).
+- Add, edit, refill and remove medicines.
+- Fields: quantity and dose (separate), start/expiry date, up to **6 reminder times/day**, food instruction (before / after / with food, empty stomach, bedtime), doctor/clinic, notes.
+- **Prescriptions:** attach a photo or PDF. Photos are resized, stored on the device and viewable in-app. PDFs are stored but can't be previewed yet.
+- Mark doses as taken (once per scheduled dose) and undo today's dose. Remaining quantity drops automatically.
+- **History:** taken, missed (calculated from schedule) and refill records; filter by medicine, status and period; adherence %.
+</details>
 
-### Ask AI about a medicine (Gemini)
+<details>
+<summary><b>🔔 Local notifications</b></summary>
 
--   Type a medicine name, or tap **Ask AI** on a medicine card, to get
-    short general information from Google Gemini inside the app: uses,
-    how it is usually taken, side effects, precautions, and
-    interactions, with quick-question buttons.
--   Answers never suggest a personal dose, point to 108/112 for
-    emergencies, and always show a medical-information disclaimer.
-    Answers are saved on the phone for 7 days.
--   Without a Gemini key, the app offers **Open in Gemini** with the
-    question copied instead.
--   **Note:** this version calls Gemini directly from the app using a
-    key added at build time (see *Turn on in-app Ask AI* below). It does
-    not yet meet the secure-backend requirement in *Ask Gemini* below.
+Scheduled on the phone with Capacitor Local Notifications. **No server needed.**
 
-### Appearance and accessibility
+| Notification | Details |
+|---|---|
+| Dose reminder | Sound + vibration. Title: medicine and time. Text: dose, instructions, friendly message |
+| Actions | **Mark as taken** · **Snooze 10 min** |
+| Missed follow-up | 30 min later if not marked taken |
+| Low stock | 3 days or less remaining |
+| Out of stock | Also prompts refill on the last dose |
+| Expiry (9:00 AM) | 7 days before, 1 day before, on the day |
 
--   Light and dark theme (follows the phone, or choose Light / Dark) and
-    text size (Normal / Large / Larger).
--   Line icons throughout, the Inter font bundled in the app (works
-    offline), and accessible dropdown menus.
--   Phone-friendly layout that stays clear of the status bar, camera
-    notch, and gesture bar. History shows as cards on small screens, and
-    dialogs open as bottom sheets.
--   MediTrack app icon, splash screen, and loading spinners.
+- **Sound choices (Settings):** *Voice* (default: chime, then a recorded *"Medicine time. Please take your medicine."*), gentle chime, loud alert, or phone default. Plays even when the app is closed or the phone is locked.
+- Custom voice: replace `public/sounds/meditrack_voice.wav` with a mono WAV (~5 s) of the same name and rebuild.
+- Uses exact alarms (`USE_EXACT_ALARM`) on supported Android versions.
+- **Send test notification** button.
+- Schedules are restored after restart, refreshed on every app open, and set up to **30 days ahead** (shorter with many medicines, to respect Android alarm limits).
+</details>
 
-### Other app behaviour
+<details>
+<summary><b>💾 Backup &amp; restore</b></summary>
 
--   Android back button closes dialogs instead of immediately exiting
-    the app.
--   Firebase is used for Analytics only (`analytics.js`), loaded in the
-    background and skipped when offline.
+- Export one file with all patients, medicines, history and prescription files.
+- Share via the Android share sheet (Drive, WhatsApp, email…).
+- Restore from the first screen on a new phone.
+- **Reset all data** wipes the app for a fresh demo.
+</details>
 
-## New features requested for the next version
+<details>
+<summary><b>🚑 Emergency &amp; nearby help</b></summary>
 
-The following are **planned requirements**. They need to be implemented
-and tested before being described as working features in a release.
+One-tap buttons: **Call ambulance (108)**, **Nearest hospital**, **Nearest pharmacy** (Google Maps search), **Call caregiver**. These open the dialer or maps app. The in-app map, list and doctor search are [planned](#2-nearby-hospitals-clinics--doctors).
+</details>
 
-### 1. Spoken medicine reminders (Android and PC)
+<details>
+<summary><b>🤖 Ask AI about a medicine (Gemini)</b></summary>
 
-When a medicine reminder notification appears, MediTrack should provide
-an audible spoken announcement, not just a notification sound.
+- Type a medicine name or tap **Ask AI** on a medicine card for short general info: uses, how it's usually taken, side effects, precautions, interactions. Quick-question buttons included.
+- Never suggests a personal dose, points to 108/112 for emergencies, and always shows a medical disclaimer. Answers are cached on the phone for 7 days.
+- No key? The app offers **Open in Gemini** with the question copied.
+- ⚠️ This version calls Gemini directly using a build-time key and **does not yet meet the secure-backend requirement** (see [roadmap](#3-ask-gemini--medicine-information)).
+</details>
 
-Example: if a medicine called `XYZ` is scheduled for 8:00 AM, the spoken
-reminder should say:
+<details>
+<summary><b>🎨 Appearance, accessibility &amp; app behaviour</b></summary>
 
-> "XYZ medicine time. Please take your medicine."
+- Light/dark theme (follows phone or manual), text size Normal / Large / Larger.
+- Lucide line icons, bundled Inter font (works offline), accessible dropdowns.
+- Safe-area aware layout (status bar, notch, gesture bar); history as cards on small screens; dialogs as bottom sheets.
+- App icon, splash screen, loading spinners.
+- Android back button closes dialogs instead of exiting.
+- Firebase is used for **Analytics only** (`analytics.js`), loaded in the background and skipped offline.
+- **No PIN lock.** It was removed; the app opens directly.
+</details>
 
-The spoken message should use the medicine name and, where appropriate,
-the dose and food instructions. For a patient-specific reminder, it may
-also include the patient's name, for example:
+---
 
-> "Asha, it is time for XYZ. Please take your medicine."
+## 🗺️ Roadmap
 
-**Android requirements** - Use Android text-to-speech (TTS) to speak the
-reminder aloud. - Provide an in-app setting to enable or disable spoken
-reminders and adjust speech volume or voice where supported. - Respect
-Android notification permissions, media volume, Do Not Disturb settings,
-and device accessibility settings. - Avoid speaking duplicate reminders
-when the same notification is delivered more than once. - Keep the
-regular notification visible so the reminder is still available if
-speech is muted or unavailable.
+> Everything here is a **requirement, not a feature**. Don't describe it as working until it's implemented and tested.
 
-**PC / website requirements** - Where supported, use browser
-text-to-speech (for example, the Web Speech API) while the website is
-open and the user has granted the required permissions or interaction. -
-Provide a setting to enable or disable spoken reminders. - Explain
-clearly that browser and operating-system restrictions may prevent
-speech when the browser is closed, the device is locked, or the site is
-running in the background. - Do not promise spoken reminders on a fully
-closed browser unless a separately installed desktop app or supported
-background service is implemented and tested.
+### 1. Spoken medicine reminders
 
-**Important:** A notification's ordinary alert tone is different from
-text-to-speech. The spoken announcement must actually read the medicine
-reminder text aloud.
+- [ ] Speak the reminder aloud on notification, e.g. *"XYZ medicine time. Please take your medicine."*
+- [ ] Use medicine name, plus dose/food instructions where fitting; optionally the patient: *"Asha, it is time for XYZ…"*
+- [ ] Setting to enable/disable speech, and adjust volume/voice where supported
+- [ ] Avoid duplicate speech if a notification is delivered twice
+- [ ] Keep the normal notification visible when speech is muted or unavailable
 
-### 2. Nearby hospitals, clinics, and doctors
+<details>
+<summary>📱 Android &amp; 💻 PC / website requirements</summary>
 
-> **Status: partly done.** The app has **Nearest hospital** and
-> **Nearest pharmacy** buttons that open Google Maps. The in-app map,
-> list, facility details, and doctor/specialty search are still to be
-> built.
+**Android**
+- Use Android TextToSpeech (TTS).
+- Respect notification permissions, media volume, Do Not Disturb and accessibility settings.
 
-Add a **Nearby Hospitals & Clinics** section so users can find
-healthcare facilities and doctors near their current location.
+**PC / website**
+- Use the Web Speech API where supported, while the site is open and the user has interacted/granted permission.
+- Provide an enable/disable setting.
+- State clearly that speech may fail when the browser is closed, the device is locked, or the tab is in the background.
+- Don't promise spoken reminders on a closed browser unless a tested desktop app or background service exists.
 
-**Requested behaviour** - Ask the user for location permission before
-using their location. - Show nearby hospitals and clinics on an
-interactive map and in a list. - Include available details when supplied
-by the place-data provider: facility name, address, distance, phone
-number, opening hours, website, and directions. - Let users search by
-facility or doctor/specialty, such as general physician, cardiologist,
-paediatrician, or dermatologist. - Allow users to tap a result to view
-details, call the facility, or open directions in a maps application. -
-Provide a manual location or area search if the user does not grant
-location permission. - Clearly identify the source and last-updated
-status of place information where possible.
+**Note:** a notification's alert tone is *not* text-to-speech. The reminder text must actually be read aloud.
+</details>
 
-**Implementation notes** - A maps/places provider (for example, Google
-Maps Platform Places and Maps services, or another suitable provider)
-will be required for reliable nearby search and map results. - Configure
-API keys securely and restrict them to the required application and
-APIs. Do not commit unrestricted API keys to a public repository. -
-Nearby search results, doctor availability, opening hours, and contact
-details may be incomplete or out of date. Users should call the facility
-to confirm before travelling. - This feature is for finding healthcare
-services; it is not an emergency-response service. For emergencies,
-contact the local emergency service directly.
+### 2. Nearby hospitals, clinics &amp; doctors
 
-### 3. Ask Gemini --- medicine information
+🟡 *Nearest hospital/pharmacy buttons exist (open Google Maps). Everything below is still to build.*
 
-> **Status: partly done.** Each medicine card has **Ask AI**, with
-> answers shown inside the app and a disclaimer. Still to do: a secure
-> backend so that no Gemini key is inside the app, ingredient and
-> allergy guidance as described below, and links to the medicine
-> leaflet. Until then, use a free key made only for this app and do not
-> publish the APK.
+- [ ] Ask for location permission before using location
+- [ ] Interactive map **and** list of nearby facilities
+- [ ] Details when available: name, address, distance, phone, hours, website, directions
+- [ ] Search by facility or specialty (general physician, cardiologist, paediatrician, dermatologist…)
+- [ ] Tap a result to view details, call, or open directions
+- [ ] Manual area search if location is denied
+- [ ] Show data source and last-updated status where possible
 
-Add an **Ask Gemini** section to each medicine record. It should help
-users understand general information about the medicine they entered.
+<details>
+<summary>Implementation notes</summary>
 
-**Information the user should be able to ask about** - What the medicine
-is commonly used for and what it is intended to treat. - How the
-medicine generally works. - Common side effects and important warning
-signs. - Known allergies or allergic reactions associated with the
-medicine. - Ingredients or active substances, where reliable information
-is available. - Important precautions and possible interactions to
-discuss with a doctor or pharmacist. - Questions the patient may want to
-ask their doctor or pharmacist.
+- A maps/places provider is needed (e.g. Google Maps Platform Places & Maps).
+- Restrict API keys to the required app and APIs. **Never commit unrestricted keys to a public repo.**
+- Listings, hours and contacts may be incomplete or outdated, so users should call to confirm.
+- This helps find healthcare services. **It is not an emergency service.** In an emergency, call the local emergency number.
+</details>
 
-**Allergy-safety requirements** - Explain that a medicine can cause an
-allergic reaction in some people, but Gemini cannot determine whether it
-is safe for a particular patient. - Do not claim that a medicine has "no
-allergies" or guarantee that it is allergy-free. - Do not infer a
-patient's allergies from the medicine name. If a patient allergy list is
-added in the future, compare it only as a cautious warning aid and ask
-the user to confirm it with a clinician. - Encourage users to check the
-package leaflet and consult a doctor or pharmacist, especially before
-starting, stopping, or changing a medicine. - Do not recommend changing
-a prescribed dose or schedule. - Show a clear medical-information
-disclaimer with Gemini responses. The feature must not diagnose,
-prescribe, or replace professional medical advice.
+### 3. Ask Gemini — medicine information
 
-**Implementation notes** - Connect Gemini through a secure backend or
-other approved protected integration. - Never place a Gemini API key in
-browser JavaScript, Android app code, or a public GitHub repository. -
-Send only the minimum information needed for the user's question. Do not
-send patient-identifying information unless there is a clear, consented,
-and secure reason. - Display the medicine name used for the question and
-make it clear that AI-generated information may be incomplete or
-incorrect. - Provide a way to open the original medicine leaflet or
-another reliable source when available.
+🟡 *Ask AI exists on each medicine card. Still to do: secure backend (no key in the app), ingredient & allergy guidance, and links to the medicine leaflet. Until then, use a free key made only for this app and **don't publish the APK**.*
 
-## PIN lock
+- [ ] Secure backend or other protected integration. **No Gemini key in browser JS, Android code or a public repo.**
+- [ ] Cover: uses, how it works, side effects & warning signs, allergy info, ingredients (when reliable), precautions/interactions, questions to ask the doctor
+- [ ] Link to the original leaflet or a reliable source when available
+- [ ] Show the medicine name used and a clear "AI may be incomplete or incorrect" disclaimer
 
-The PIN-lock feature has been **removed from the requirements** and from
-the app. The app
-should not ask users to create a PIN, enter a PIN on launch, wait after
-incorrect PIN attempts, or use a "Forgot PIN" reset flow.
+<details>
+<summary>🛡️ Allergy-safety rules</summary>
 
-The app should open directly without an in-app PIN lock.
+- Explain that medicines can cause allergic reactions in some people and that Gemini **cannot** decide if a medicine is safe for a particular patient.
+- Never claim a medicine has "no allergies" or is allergy-free.
+- Don't infer a patient's allergies from the medicine name. If an allergy list is added later, use it only as a cautious warning aid to confirm with a clinician.
+- Encourage checking the leaflet and asking a doctor/pharmacist, especially before starting, stopping or changing a medicine.
+- Never recommend changing a prescribed dose or schedule.
+- Always show a medical disclaimer. The feature must not diagnose, prescribe or replace professional advice.
+- Send the minimum data needed. No patient-identifying info without a clear, consented, secure reason.
+</details>
 
-## Important limitations and safety notes
+---
 
--   Local scheduled notifications are not remote push notifications.
-    They are scheduled on the phone and do not require a server.
--   The app must be opened periodically so it can refresh future
-    reminders. Force-stopping the app can cancel its reminders until it
-    is opened again.
--   On Xiaomi, Oppo, Vivo, Realme, OnePlus, and some Samsung phones,
-    users may need to set battery usage to **Unrestricted** and enable
-    **Autostart** for MediTrack. Device settings can affect notification
-    delivery.
--   Android exact-alarm access and notification permissions depend on
-    the Android version and device settings. Google Play may require a
-    declaration for `USE_EXACT_ALARM`.
--   PC browser notifications and speech depend on browser support,
-    permission, user interaction, and operating-system restrictions. A
-    closed browser may not deliver notifications or spoken reminders.
--   Do not use this prototype as the only reminder for important
-    medicine schedules.
--   Current prototype data is stored locally and is not encrypted.
-    Backup files are plain JSON. Use fictional test data only; do not
-    enter real patient information in this demo.
--   Caregiver updates are not automatic. WhatsApp/SMS opens with a
-    prepared message and a person must tap Send. The caregiver does not
-    receive a live view on another phone.
--   MediTrack does not verify prescriptions or decide whether a medicine
-    should be taken. Follow the clinician's written instructions.
--   Firebase Authentication, Firestore, Storage, Cloud Functions, and
-    Firebase Cloud Messaging (FCM) are not configured. There are no real
-    accounts, cloud sync, automatic SMS, or server push notifications.
--   Gemini integration is not an in-app medical authority. AI responses
-    can be wrong or incomplete and must be checked with a qualified
-    healthcare professional.
--   Nearby facility listings may be incomplete or out of date. Confirm
-    details directly with the hospital or clinic.
--   PDF prescriptions are stored but cannot currently be previewed
-    inside the Android app; prescription photos can be viewed.
--   In the current build the Gemini key is included inside the APK, so
-    anyone who has the APK could extract it. Use a free key made only
-    for this app, restrict it to the Generative Language API, and do not
-    publish the APK.
--   Hindi/Marathi, spoken (voice) reminders, weekly/custom (non-daily)
-    schedules, online accounts, and cloud sync are not part of the
-    current prototype unless separately implemented.
+## 📱 Build an APK (no Android Studio)
 
-## Demo script (5 minutes)
+<details>
+<summary><b>Step-by-step with GitHub Actions</b></summary>
 
-1.  Install the APK, create a patient profile, and tap **Enable
-    notifications**. Allow notification permission.
-2.  Tap **Send test notification** and lock the phone. The test
-    notification should arrive in about 10 seconds, subject to device
-    settings.
-3.  Add a medicine with a reminder a few minutes ahead, a food
-    instruction, and a prescription photo.
-4.  Close or background the app. When the reminder arrives, test **Mark
-    as taken** on the notification. Confirm that the app opens and the
-    quantity decreases.
-5.  Add another medicine with a reminder a few minutes ahead and test
-    **Snooze 10 min**.
-6.  Show **Today's schedule**, **Refill**, **Edit**, **View
-    prescription**, and the history filters.
-7.  For the next version, test spoken reminders, nearby facility search,
-    and Ask Gemini only after those features have been implemented.
-    Verify that speech can be disabled and that AI medical disclaimers
-    are visible.
+1. Create a **private** GitHub repo named `MediTrack`.
+2. Extract the project ZIP and upload **all** contents (including the hidden `.github` folder), or push to `main` with Git.
+3. Open **Actions** and enable workflows if prompted.
+4. Select **Build MediTrack Android APK → Run workflow** (a push to `main` may also trigger it).
+5. When the run succeeds, open it and download the **`MediTrack-debug-apk`** artifact.
+6. Extract it and transfer `app-debug.apk` to your phone.
+7. Open the APK and approve installation. Only install APKs built from source you trust.
 
-## Build an APK without Android Studio (GitHub Actions)
+The debug APK is for testing. Google Play needs a separately signed release build and Play Console setup.
+</details>
 
-1.  Create a new **private** GitHub repository named `MediTrack`.
-2.  Extract this project ZIP on your computer.
-3.  Open the extracted folder. Upload all its contents, including the
-    hidden `.github` folder, to the repository, or use Git to push them
-    to the `main` branch.
-4.  In the GitHub repository, open **Actions**. If prompted, enable
-    workflows.
-5.  Select **Build MediTrack Android APK** and click **Run workflow**. A
-    push to `main` also starts a build if the workflow is configured
-    that way.
-6.  Wait for the workflow to finish successfully. Open that workflow run
-    and find **Artifacts**.
-7.  Download `MediTrack-debug-apk`, extract it, and transfer
-    `app-debug.apk` to your Android phone.
-8.  Open the APK on your phone and approve installation if Android asks.
-    Only install APKs built from source you trust.
+<details>
+<summary><b>Building locally / Android patch</b></summary>
 
-The debug APK is for testing and direct installation. Publishing on
-Google Play requires a separately signed release build and Play Console
-setup.
+`scripts/patch-android.mjs` adds exact-alarm permissions, status-bar and launcher icons, the splash screen, bar colours and reminder sounds to the generated Android project. The workflow runs it automatically after `npx cap add android`. Locally:
 
-## Turn on in-app Ask AI (optional, free)
-
-1.  Open [Google AI Studio](https://aistudio.google.com/apikey), sign in
-    with a Google account, and click **Create API key**.
-2.  In the GitHub repository, open **Settings → Secrets and variables →
-    Actions → New repository secret**.
-3.  Name: `GEMINI_API_KEY`. Value: the key. Save.
-4.  Run the workflow again and install the new APK.
-
-The key is never stored in the source code. Without the secret the build
-still succeeds, and the app shows **Open in Gemini** instead. To try it
-on your computer, create a `.env` file in the project folder containing
-`VITE_GEMINI_API_KEY=your-key`. Git ignores `.env`, so it is not
-uploaded.
-
-## Android project patch
-
-`scripts/patch-android.mjs` adds exact-alarm permissions, the
-status-bar and launcher icons, the splash screen, the status/navigation
-bar colours, and the reminder sound files to the generated Android
-project. The GitHub workflow
-runs it automatically after `npx cap add android`.
-
-If building locally, run:
-
-``` bash
+```bash
 npm run android:patch
 ```
+</details>
 
-## Technology overview
+## 🤖 Enable in-app Ask AI (optional)
 
--   Website: HTML, CSS, and JavaScript.
--   Android wrapper: Capacitor.
--   Local reminders: Capacitor Local Notifications plugin.
--   Analytics: Firebase Analytics only.
--   Planned spoken reminders: Android TextToSpeech and browser speech
-    APIs where supported.
--   Planned nearby facilities: a maps/places provider with location
-    permission.
--   Medicine information: Gemini API called from the app (current); a
-    secure backend integration is planned.
--   Icons: Lucide (SVG sprite in `index.html`). Font: Inter, bundled.
+<details>
+<summary><b>Free setup in 4 steps</b></summary>
 
-## Third-party assets
+1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey) (**Create API key**).
+2. In your repo: **Settings → Secrets and variables → Actions → New repository secret**.
+3. Name: `GEMINI_API_KEY`, Value: your key. Save.
+4. Re-run the workflow and install the new APK.
 
--   Icons: [Lucide](https://lucide.dev) v1.73.0, ISC License, Copyright
-    (c) Lucide Icons and Contributors.
--   Font: [Inter](https://rsms.me/inter/) by Rasmus Andersson, SIL Open
-    Font License 1.1, from the `@fontsource-variable/inter` npm package.
+- The key is never in the source code. Without it the build still works and the app shows **Open in Gemini**.
+- **Local try-out:** create `.env` with `VITE_GEMINI_API_KEY=your-key` (Git ignores it).
+- **Security:** the key ships *inside the APK* and can be extracted. Use a free key made only for this app, restrict it to the Generative Language API, and don't publish the APK.
+</details>
+
+---
+
+## 🎬 5-minute demo
+
+- [ ] **1.** Install the APK, create a patient, tap **Enable notifications** and allow the permission.
+- [ ] **2.** Tap **Send test notification** and lock the phone (arrives in ~10 s, subject to device settings).
+- [ ] **3.** Add a medicine with a reminder a few minutes ahead, a food instruction and a prescription photo.
+- [ ] **4.** Background the app. When the reminder fires, tap **Mark as taken**. The app opens and the quantity drops.
+- [ ] **5.** Add another medicine and test **Snooze 10 min**.
+- [ ] **6.** Show *Today's schedule*, **Refill**, **Edit**, **View prescription** and the history filters.
+- [ ] **7.** *Next version only:* test spoken reminders, nearby search and Ask Gemini once built. Confirm speech can be disabled and AI disclaimers are visible.
+
+---
+
+## ⚠️ Limitations &amp; safety
+
+<details open>
+<summary><b>🔔 Reminders</b></summary>
+
+- Local notifications are **not** remote push. They're scheduled on the phone, with no server.
+- Open the app periodically to refresh future reminders. Force-stopping can cancel them until the next open.
+- On **Xiaomi, Oppo, Vivo, Realme, OnePlus** and some **Samsung** phones, set battery to **Unrestricted** and enable **Autostart** for MediTrack.
+- Exact-alarm and notification permissions vary by Android version/device. Google Play may require a `USE_EXACT_ALARM` declaration.
+- PC browser notifications and speech depend on browser support, permissions, user interaction and OS limits. A closed browser may not deliver either.
+</details>
+
+<details open>
+<summary><b>🔒 Data &amp; privacy</b></summary>
+
+- Data is stored locally and **not encrypted**. Backups are plain JSON. **Use fictional data only.**
+- Not configured: Firebase Auth, Firestore, Storage, Cloud Functions, FCM. So there are no accounts, cloud sync, automatic SMS or server push.
+- Caregiver updates are manual (a person taps Send). Caregivers get no live view on their own phone.
+- The Gemini key is inside the APK (see above).
+</details>
+
+<details open>
+<summary><b>🩺 Medical</b></summary>
+
+- MediTrack doesn't verify prescriptions or decide whether to take a medicine. Follow your clinician's written instructions.
+- AI answers can be wrong or incomplete. Check them with a qualified professional.
+- Nearby facility listings may be outdated. Confirm with the hospital or clinic.
+- PDF prescriptions can't be previewed in the Android app yet. Photos can.
+- Not in the current prototype: Hindi/Marathi, spoken reminders, weekly/custom (non-daily) schedules, online accounts, cloud sync.
+</details>
+
+---
+
+## 🧰 Tech stack
+
+| Layer | Tech |
+|---|---|
+| Website | HTML, CSS, JavaScript |
+| Android wrapper | Capacitor |
+| Reminders | Capacitor Local Notifications |
+| Analytics | Firebase Analytics only |
+| Medicine info | Gemini API (direct from app now; secure backend planned) |
+| Planned | Android TextToSpeech / Web Speech API; maps/places provider |
+| Icons & font | Lucide (SVG sprite) · Inter (bundled) |
+
+## 🙏 Credits
+
+- Icons: [Lucide](https://lucide.dev) v1.73.0, ISC License, © Lucide Icons and Contributors.
+- Font: [Inter](https://rsms.me/inter/) by Rasmus Andersson, SIL Open Font License 1.1, via `@fontsource-variable/inter`.
