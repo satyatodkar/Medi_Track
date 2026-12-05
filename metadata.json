@@ -1,0 +1,8 @@
+{
+  "name": "MediTrack",
+  "description": "MediTrack helps you organize medicine schedules, quantities and dose records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

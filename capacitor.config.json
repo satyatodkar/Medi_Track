@@ -1,0 +1,17 @@
+{
+  "appId": "com.meditrack.app",
+  "appName": "MediTrack",
+  "webDir": "dist",
+  "backgroundColor": "#176b60",
+  "android": {
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_meditrack",
+      "iconColor": "#176B60",
+      "sound": "meditrack_chime.wav"
+    }
+  }
+}

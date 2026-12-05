@@ -1,0 +1,65 @@
+name: Build MediTrack Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install project dependencies
+        run: npm ci
+
+      - name: Build website assets
+        env:
+          # Optional: add a free key from Google AI Studio as the GEMINI_API_KEY repository secret
+          # to turn on in-app "Ask AI" answers. Without it the app offers "Open in Gemini" instead.
+          VITE_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$VITE_GEMINI_API_KEY" ]; then
+            echo "::notice::GEMINI_API_KEY secret is not set. Ask AI will use 'Open in Gemini' instead of in-app answers."
+          fi
+          npm run build
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Add permissions, app icon, splash screen and reminder sounds
+        run: node scripts/patch-android.mjs
+
+      - name: Sync Capacitor plugins
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: MediTrack-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

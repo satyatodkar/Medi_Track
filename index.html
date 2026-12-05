@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#176b60">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="MediTrack helps you organize medicine schedules, quantities and dose records.">
+  <meta property="og:title" content="MediTrack">
+  <meta property="og:description" content="MediTrack helps you organize medicine schedules, quantities and dose records.">
+  <title>MediTrack | Medicine made simple</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply the saved theme and text size before the page is drawn (no white flash in dark mode).
+    (function () {
+      try {
+        var s = (JSON.parse(localStorage.getItem('meditrack_demo_v2') || '{}') || {}).settings || {};
+        var t = s.theme || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (s.textSize && s.textSize !== 'normal') document.documentElement.setAttribute('data-text', s.textSize);
+      } catch (e) { /* use defaults */ }
+    })();
+  </script>
+</head>
+<body>
+  <!-- icons:start -->
+<!-- Icons: Lucide v1.73.0 (https://lucide.dev), ISC License, Copyright (c) Lucide Icons and Contributors. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol>
+    <symbol id="i-user-pen" viewBox="0 0 24 24"><path d="M11.5 15H7a4 4 0 0 0-4 4v2"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="7" r="4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+    <symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></symbol>
+    <symbol id="i-alarm-clock-check" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/><path d="m9 13 2 2 4-4"/></symbol>
+    <symbol id="i-battery-charging" viewBox="0 0 24 24"><path d="m11 7-3 5h4l-3 5"/><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"/><path d="M22 14v-4"/><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+    <symbol id="i-triangle-exclamation-point" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+    <symbol id="i-ambulance" viewBox="0 0 24 24"><path d="M10 10H6"/><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14"/><path d="M8 8v4"/><path d="M9 18h6"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M12 7v4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M14 9h-4"/><path d="M18 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-pill-bottle" viewBox="0 0 24 24"><path d="M18 11h-4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h4"/><path d="M6 7v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"/><rect width="16" height="5" x="4" y="2" rx="1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-a-large-small" viewBox="0 0 24 24"><path d="m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16"/><path d="M15.697 14h5.606"/><path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16"/><path d="M3.304 13h6.392"/></symbol>
+    <symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="i-database-backup" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12a9 3 0 0 0 5 2.69"/><path d="M21 9.3V5"/><path d="M3 5v14a9 3 0 0 0 6.47 2.88"/><path d="M12 12v4h4"/><path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-package-plus" viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M16 17h6"/><path d="M19 14v6"/><path d="M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955"/><path d="M3.29 7 12 12l8.71-5"/><path d="m7.5 4.27 8.997 5.148"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+    <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+    <symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+    <symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+    <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></symbol>
+    <symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+    <symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+    <symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+    <symbol id="i-speech" viewBox="0 0 24 24"><path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20"/><path d="M19.8 17.8a7.5 7.5 0 0 0 .003-10.603"/><path d="M17 15a3.5 3.5 0 0 0-.025-4.975"/></symbol>
+    <symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol>
+    <symbol id="i-skip-forward" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+  </svg>
+  <!-- icons:end -->
+  <div id="splash" role="status" aria-label="MediTrack is loading">
+    <img src="logo.svg" alt="">
+    <strong>MediTrack</strong>
+    <span>Never miss a medicine</span>
+    <div class="spinner"></div>
+  </div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MediTrack home"><img src="logo.svg" alt="" class="app-logo"><span>MediTrack</span></a>
+      <div class="top-actions">
+        <span class="top-note">Your medicine companion</span>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <section id="loginView" class="login-wrap hidden">
+      <div class="login-card">
+        <img src="logo.svg" alt="MediTrack logo" class="login-logo">
+        <p class="eyebrow" id="loginEyebrow">WELCOME TO MEDITRACK</p>
+        <h1 id="loginTitle">Medicine care, made simple.</h1>
+        <p class="muted">Enter patient details to manage medicine schedules and records.</p>
+        <form id="loginForm">
+          <label for="patientName">Patient full name *</label>
+          <input id="patientName" required maxlength="80" autocomplete="name" placeholder="e.g. Rahul Sharma">
+          <label for="patientAge">Age *</label>
+          <input id="patientAge" type="number" min="1" max="120" required inputmode="numeric" placeholder="Enter age">
+          <label for="patientPhone">Mobile number (with country code) *</label>
+          <input id="patientPhone" type="tel" inputmode="tel" pattern="[0-9+\-\s]{8,18}" required placeholder="e.g. +91 9876543210">
+          <label for="emergencyName">Caregiver / emergency contact name</label>
+          <input id="emergencyName" maxlength="80" placeholder="e.g. Priya Sharma (daughter)">
+          <label for="emergencyPhone">Caregiver / emergency contact number (WhatsApp or mobile)</label>
+          <input id="emergencyPhone" type="tel" inputmode="tel" pattern="[0-9+\-\s]{8,18}" placeholder="e.g. +91 9123456780">
+          <p class="field-help">The caregiver number is used for Call, WhatsApp and SMS updates. Include the country code; a 10-digit number is treated as an Indian (+91) number.</p>
+          <button class="primary-btn wide" type="submit" id="loginSubmit">Continue to MediTrack <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
+          <button class="outline-btn wide hidden" type="button" id="cancelProfile">Cancel</button>
+          <button class="link-btn danger-link hidden" type="button" id="removePatient">Remove this patient and all their records</button>
+          <button class="link-btn restore-link hidden" type="button" id="restoreFromLogin">Moving from another phone? Restore a backup</button>
+        </form>
+        <p class="tiny-note">Prototype: details are saved on this device only. Use fictional test data only; do not enter real patient or medicine information.</p>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <div class="welcome-row">
+        <div><p class="eyebrow">PATIENT DASHBOARD</p><h1>Hello, <span id="helloName">there</span></h1><p class="muted" id="todayLabel">Your medicine schedule at a glance.</p></div>
+        <div class="patient-switch">
+          <select id="patientSelect" aria-label="Choose patient" data-icon="user-round"></select>
+          <div class="switch-buttons">
+            <button id="addPatient" class="outline-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user-plus"/></svg>Add patient</button>
+            <button id="switchPatient" class="outline-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user-pen"/></svg>Edit profile</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="patient-strip">
+        <div><span class="info-label">PATIENT</span><strong id="profileName">—</strong></div>
+        <div><span class="info-label">AGE</span><strong id="profileAge">—</strong></div>
+        <div><span class="info-label">MOBILE</span><strong id="profilePhone">—</strong></div>
+        <div><span class="info-label">CAREGIVER / EMERGENCY</span><strong id="profileEmergency">—</strong></div>
+      </section>
+
+      <section class="notice-panel">
+        <div>
+          <strong class="panel-title"><span class="panel-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg></span>Reminder settings</strong>
+          <p id="notificationStatus">Enable notifications to receive reminders on this device.</p>
+          <p id="exactAlarmStatus" class="hidden"></p>
+          <p id="batteryTip" class="hidden status-line warn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-battery-charging"/></svg><span>For reminders when the app is closed: in Android Settings › Apps › MediTrack, set Battery to <b>Unrestricted</b>. On Xiaomi, Oppo, Vivo, Realme or OnePlus phones, also turn on <b>Autostart</b>. Don't force-stop the app.</span></p>
+          <div class="snooze-default-row">
+            <span class="snooze-default-label" id="defaultSnoozeLabel"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alarm-clock"/></svg>Default snooze time</span>
+            <div class="segmented snooze-segmented" role="group" aria-labelledby="defaultSnoozeLabel">
+              <button type="button" data-snooze-default="5" aria-pressed="false">5 min</button>
+              <button type="button" data-snooze-default="10" aria-pressed="true">10 min</button>
+              <button type="button" data-snooze-default="15" aria-pressed="false">15 min</button>
+              <button type="button" data-snooze-default="30" aria-pressed="false">30 min</button>
+            </div>
+          </div>
+        </div>
+        <div class="notice-actions">
+          <button id="enableNotifications" class="outline-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg>Enable notifications</button>
+          <button id="exactAlarmBtn" class="outline-btn hidden"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alarm-clock-check"/></svg>Allow exact alarms</button>
+          <button id="testNotification" class="outline-btn hidden"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Send test notification</button>
+        </div>
+      </section>
+
+      <section class="notice-panel caregiver-panel">
+        <div><strong class="panel-title"><span class="panel-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>Caregiver updates</strong><p id="caregiverStatus">Send today's summary on WhatsApp or SMS.</p></div>
+        <div class="notice-actions"><button id="sendUpdate" class="outline-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>Send update to caregiver</button></div>
+      </section>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon green"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg></span><div><strong id="statToday">0 / 0</strong><span>Doses taken today</span></div></article>
+        <article class="stat-card"><span class="stat-icon blue"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg></span><div><strong id="statNext">—</strong><span id="statNextLabel">Next reminder</span></div></article>
+        <article class="stat-card"><span class="stat-icon amber"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-package"/></svg></span><div><strong id="statLow">0</strong><span>Low or out of stock</span></div></article>
+        <article class="stat-card"><span class="stat-icon red"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-exclamation-point"/></svg></span><div><strong id="statExpiry">0</strong><span>Expiring in 7 days / expired</span></div></article>
+      </div>
+
+      <section class="section-card">
+        <div class="section-heading"><div class="section-title"><span class="section-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar-days"/></svg></span><div><p class="eyebrow">TODAY</p><h2>Today's schedule</h2></div></div></div>
+        <div id="todayList" class="today-list"></div>
+        <p id="todayEmpty" class="muted empty-history">No doses scheduled for today.</p>
+      </section>
+
+      <section class="section-card">
+        <div class="section-heading"><div class="section-title"><span class="section-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pill"/></svg></span><div><p class="eyebrow">YOUR TREATMENT</p><h2>My medicines (<span id="totalMedicines">0</span>)</h2></div></div><button id="openAdd" class="primary-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add medicine</button></div>
+        <div id="medicineList" class="medicine-list"></div>
+        <div id="emptyState" class="empty-state"><div class="empty-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pill"/></svg></div><h3>No medicines added yet</h3><p>Add a medicine and set its reminder times.</p><button id="emptyAdd" class="primary-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add your first medicine</button></div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-heading"><div class="section-title"><span class="section-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-siren"/></svg></span><div><p class="eyebrow">HELP NEARBY</p><h2>Emergency &amp; nearby help</h2></div></div></div>
+        <div class="help-grid">
+          <button class="help-btn urgent" id="callAmbulance" type="button"><span class="help-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ambulance"/></svg></span><b>Call ambulance</b><small>Opens the dialer with 108</small></button>
+          <button class="help-btn" id="nearestHospital" type="button"><span class="help-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hospital"/></svg></span><b>Nearest hospital</b><small>Opens Google Maps</small></button>
+          <button class="help-btn" id="nearestPharmacy" type="button"><span class="help-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pill-bottle"/></svg></span><b>Nearest pharmacy</b><small>Opens Google Maps</small></button>
+          <button class="help-btn" id="callCaregiver" type="button"><span class="help-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span><b>Call caregiver</b><small id="callCaregiverName">Not added</small></button>
+        </div>
+        <p class="tiny-note">In an emergency in India, call 108 (ambulance) or 112 (all emergency services).</p>
+      </section>
+
+      <section class="section-card">
+        <div class="section-heading"><div class="section-title"><span class="section-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg></span><div><p class="eyebrow">LEARN ABOUT YOUR MEDICINE</p><h2>Ask AI about a medicine</h2></div></div></div>
+        <p class="muted">Get simple information about uses, side effects, food and precautions. Always confirm with a doctor or pharmacist.</p>
+        <div class="search-row"><input id="infoMedicine" maxlength="100" placeholder="Enter medicine name" aria-label="Medicine name"><button id="askAiBtn" class="primary-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>Ask AI</button><button id="googleBtn" class="outline-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>Google search</button></div>
+        <p class="tiny-note">AI answers can be incomplete or wrong and cannot tell whether a medicine is safe for a particular patient.</p>
+      </section>
+
+      <section class="section-card">
+        <div class="section-heading"><div class="section-title"><span class="section-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-list"/></svg></span><div><p class="eyebrow">YOUR HISTORY</p><h2>Medicine records</h2></div></div></div>
+        <div class="filter-row">
+          <div><label for="filterMedicine">Medicine</label><select id="filterMedicine" data-icon="pill"><option value="">All medicines</option></select></div>
+          <div><label for="filterStatus">Status</label><select id="filterStatus"><option value="" data-icon="clipboard-list">All</option><option value="taken" data-icon="circle-check">Taken</option><option value="snoozed" data-icon="alarm-clock">Snoozed</option><option value="skipped" data-icon="skip-forward">Skipped</option><option value="missed" data-icon="circle-x">Missed</option><option value="refill" data-icon="package-plus">Refills</option></select></div>
+          <div><label for="filterPeriod">Period</label><select id="filterPeriod" data-icon="calendar-days"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="0">All time</option></select></div>
+        </div>
+        <p id="historySummary" class="muted history-summary"></p>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Medicine</th><th>Scheduled dose</th><th>Status</th><th>Quantity left</th><th></th></tr></thead><tbody id="historyBody"></tbody></table></div>
+        <p id="noHistory" class="muted empty-history">No records for this filter.</p>
+      </section>
+
+      <section class="section-card">
+        <div class="section-heading"><div class="section-title"><span class="section-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings-2"/></svg></span><div><p class="eyebrow">SETTINGS</p><h2>Appearance, sound &amp; backup</h2></div></div></div>
+        <div class="settings-grid">
+          <div class="setting-box">
+            <strong class="setting-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>Theme</strong>
+            <div class="segmented" role="group" aria-label="Theme">
+              <button type="button" data-theme-choice="system" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun-moon"/></svg>Auto</button>
+              <button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>Light</button>
+              <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>Dark</button>
+            </div>
+            <strong class="setting-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-a-large-small"/></svg>Text size</strong>
+            <div class="segmented" role="group" aria-label="Text size">
+              <button type="button" data-text-choice="normal" aria-pressed="false" aria-label="Normal text"><span class="aa aa-1">Aa</span>Normal</button>
+              <button type="button" data-text-choice="large" aria-pressed="false" aria-label="Large text"><span class="aa aa-2">Aa</span>Large</button>
+              <button type="button" data-text-choice="xlarge" aria-pressed="false" aria-label="Extra large text"><span class="aa aa-3">Aa</span>Larger</button>
+            </div>
+            <p class="muted">Auto follows your phone's light/dark setting.</p>
+          </div>
+          <div class="setting-box">
+            <strong class="setting-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-volume-2"/></svg>Reminder sound</strong>
+            <p class="muted">"Voice" says: <b>Medicine time. Please take your medicine.</b></p>
+            <label for="soundSelect" class="hidden">Reminder sound</label>
+            <select id="soundSelect">
+              <option value="voice" data-icon="speech">Voice: "Medicine time"</option>
+              <option value="chime" data-icon="bell">Gentle chime</option>
+              <option value="alert" data-icon="bell-ring">Loud alert (easier to hear)</option>
+              <option value="default" data-icon="smartphone">Phone's default sound</option>
+            </select>
+            <div class="setting-actions"><button id="playSound" class="outline-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Play sample</button></div>
+            <p class="tiny-note">Reminders also vibrate. The sound follows your phone's notification volume and Do Not Disturb setting.</p>
+          </div>
+          <div class="setting-box">
+            <strong class="setting-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-database-backup"/></svg>Backup &amp; restore</strong>
+            <p class="muted" id="backupStatus">Last backup: never.</p>
+            <div class="setting-actions">
+              <button id="createBackup" class="outline-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Create backup</button>
+              <button id="restoreBackup" class="outline-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg>Restore from backup</button>
+            </div>
+            <input id="restoreFile" type="file" class="hidden">
+            <p class="tiny-note">The backup file holds all patients, medicines, history and prescription files. Save it to Google Drive or send it to yourself, then use Restore on a new phone. It is not encrypted: keep it private.</p>
+          </div>
+        </div>
+      </section>
+      <footer>MediTrack helps organize routines. <span>Always follow the prescription from your doctor.</span><button id="resetData" class="link-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"/></svg>Reset all data</button></footer>
+    </section>
+  </main>
+
+  <dialog id="medicineDialog">
+    <form id="medicineForm" class="dialog-form" novalidate>
+      <div class="dialog-heading"><div><p class="eyebrow">MEDICINE DETAILS</p><h2 id="dialogTitle">Add a medicine</h2></div><button type="button" id="closeDialog" class="close-btn" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <label for="medName">Medicine name *</label><input id="medName" required maxlength="100" placeholder="e.g. Paracetamol 500 mg">
+      <div class="two-col">
+        <div><label for="medQty" id="medQtyLabel">Starting quantity *</label><input id="medQty" type="number" min="0" max="10000" step="1" inputmode="numeric" required placeholder="e.g. 20"></div>
+        <div><label for="doseAmount">Units per dose *</label><input id="doseAmount" type="number" min="1" max="100" step="1" inputmode="numeric" value="1" required></div>
+      </div>
+      <p class="field-help">The quantity decreases by the units-per-dose amount each time a dose is marked as taken.</p>
+      <div class="two-col">
+        <div><label for="startDate">Starting date *</label><input id="startDate" type="date" required></div>
+        <div><label for="endDate">Expiry date *</label><input id="endDate" type="date" required></div>
+      </div>
+      <label>Daily reminder times *</label>
+      <div id="timeList" class="time-list"></div>
+      <button type="button" id="addTime" class="small-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Add another time</button>
+      <p class="field-help">Add one time for each dose in a day (up to 6). You'll get a reminder at each time, and a missed-dose alert 30 minutes later if it isn't marked as taken.</p>
+      <label for="instructions">How to take it</label>
+      <select id="instructions" data-icon="utensils">
+        <option value="">No specific instruction</option>
+        <option value="before">Before food</option>
+        <option value="after">After food</option>
+        <option value="with">With food</option>
+        <option value="empty">On an empty stomach</option>
+        <option value="bedtime">At bedtime</option>
+      </select>
+      <label for="doctor">Doctor / clinic</label><input id="doctor" maxlength="100" placeholder="e.g. Dr. Mehta, City Clinic">
+      <label for="prescription">Prescription notes</label><textarea id="prescription" rows="2" maxlength="500" placeholder="Doctor's instructions exactly as prescribed"></textarea>
+      <label for="prescriptionFile">Prescription photo or PDF</label>
+      <div id="fileCurrent" class="file-current hidden"><span id="fileCurrentName"></span><button type="button" id="fileRemove" class="small-btn danger-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Remove file</button></div>
+      <input id="prescriptionFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+      <p class="field-help">JPG, PNG or PDF, up to 10 MB. Photos are resized to save space. Enter instructions exactly as prescribed: MediTrack does not decide or recommend a dose.</p>
+      <p id="formError" class="form-error hidden" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="cancelDialog" class="outline-btn">Cancel</button><button class="primary-btn" type="submit" id="saveMedicine"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Save medicine</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="refillDialog">
+    <form id="refillForm" class="dialog-form" novalidate>
+      <div class="dialog-heading"><div><p class="eyebrow">REFILL</p><h2 id="refillTitle">Add new stock</h2></div><button type="button" class="close-btn" data-close="refillDialog" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <p class="muted" id="refillCurrent"></p>
+      <label for="refillQty">Units to add *</label><input id="refillQty" type="number" min="1" max="10000" step="1" inputmode="numeric" required placeholder="e.g. 30">
+      <label for="refillExpiry">Expiry date of the new pack</label><input id="refillExpiry" type="date">
+      <p class="field-help">Leave the expiry date unchanged if the new pack expires on the same date or later than shown.</p>
+      <p id="refillError" class="form-error hidden" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="outline-btn" data-close="refillDialog">Cancel</button><button class="primary-btn" type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-package-plus"/></svg>Add stock</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="fileDialog">
+    <div class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">PRESCRIPTION</p><h2 id="fileTitle">Prescription</h2></div><button type="button" class="close-btn" data-close="fileDialog" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <div id="fileBody" class="file-body"></div>
+    </div>
+  </dialog>
+
+  <dialog id="caregiverDialog">
+    <form id="caregiverForm" class="dialog-form" novalidate>
+      <div class="dialog-heading"><div><p class="eyebrow">CAREGIVER UPDATE</p><h2 id="caregiverTitle">Send update</h2></div><button type="button" class="close-btn" data-close="caregiverDialog" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <p class="muted" id="caregiverTo"></p>
+      <label for="caregiverMessage">Message (you can edit it)</label>
+      <textarea id="caregiverMessage" rows="9" maxlength="1500"></textarea>
+      <p class="field-help">WhatsApp or your SMS app opens with this message. Nothing is sent until you press Send there. SMS uses your own SIM and normal SMS charges.</p>
+      <div class="dialog-actions"><button type="button" id="sendSms" class="outline-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message-square-text"/></svg>Send as SMS</button><button type="button" id="sendWhatsApp" class="primary-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message-circle"/></svg>Send on WhatsApp</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="aiDialog">
+    <div class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">ASK AI</p><h2>About a medicine</h2></div><button type="button" class="close-btn" data-close="aiDialog" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <form id="aiForm" novalidate>
+        <label for="aiMedicine">Medicine name</label>
+        <input id="aiMedicine" maxlength="100" placeholder="e.g. Paracetamol 500 mg">
+        <label for="aiQuestion">Your question (optional)</label>
+        <input id="aiQuestion" maxlength="300" placeholder="e.g. Can I take it with milk?">
+        <div class="ai-chips">
+          <button type="button" class="chip" data-q="What is it used for and how does it help?">Uses</button>
+          <button type="button" class="chip" data-q="What are the common and the serious side effects?">Side effects</button>
+          <button type="button" class="chip" data-q="Should it be taken before, with or after food?">Food</button>
+          <button type="button" class="chip" data-q="What should I do if I miss a dose?">Missed dose</button>
+          <button type="button" class="chip" data-q="Which medicines, foods or drinks should I be careful with?">Interactions</button>
+          <button type="button" class="chip" data-q="Who should be careful or avoid it (allergies, pregnancy, elderly, kidney or liver problems)?">Precautions</button>
+        </div>
+        <div class="dialog-actions"><button type="button" id="aiOpenGemini" class="outline-btn">Open in Gemini<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external-link"/></svg></button><button type="submit" id="aiAsk" class="primary-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>Ask AI</button></div>
+      </form>
+      <div id="aiResult" class="ai-answer hidden" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog id="snoozeDialog" aria-labelledby="snoozeDialogTitle">
+    <div class="dialog-form">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">SNOOZE REMINDER</p><h2 id="snoozeDialogTitle">Snooze dose</h2></div>
+        <button type="button" class="close-btn" data-close="snoozeDialog" aria-label="Close snooze picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+      </div>
+      <p class="muted" id="snoozeDialogMeta"></p>
+      <p class="snooze-count-note" id="snoozeCountNote"></p>
+      <div id="snoozeOptions" class="snooze-picker-grid" role="group" aria-label="Choose snooze duration"></div>
+      <p id="snoozeWarning" class="snooze-warning hidden" role="alert"></p>
+      <p class="field-help">Snoozing delays only this dose. The daily schedule and 30-minute missed-dose deadline stay tied to the original time.</p>
+      <div class="dialog-actions">
+        <button type="button" class="outline-btn" data-close="snoozeDialog">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="doseActionDialog" aria-labelledby="doseActionTitle">
+    <div class="dialog-form">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">DOSE REMINDER</p><h2 id="doseActionTitle">Medicine reminder</h2></div>
+        <button type="button" class="close-btn" data-close="doseActionDialog" aria-label="Close dose reminder"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+      </div>
+      <p class="muted" id="doseActionMeta"></p>
+      <div class="dose-action-primary">
+        <button type="button" id="doseActionTaken" class="primary-btn wide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Taken</button>
+        <button type="button" id="doseActionSkip" class="outline-btn wide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-skip-forward"/></svg>Skip this dose</button>
+      </div>
+      <div id="doseActionSnoozeSection" class="dose-action-snooze">
+        <p class="setting-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alarm-clock"/></svg>Snooze this reminder</p>
+        <p class="snooze-count-note" id="doseActionSnoozeCount"></p>
+        <div id="doseActionSnoozeOptions" class="snooze-picker-grid" role="group" aria-label="Snooze duration"></div>
+        <p id="doseActionSnoozeWarning" class="snooze-warning hidden" role="alert"></p>
+      </div>
+      <p id="doseActionLimitMsg" class="snooze-limit-note hidden"></p>
+      <div class="dialog-actions">
+        <button type="button" class="outline-btn" data-close="doseActionDialog">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Safety net: never leave the splash screen up if a script fails to load. -->
+  <script>setTimeout(function () { var s = document.getElementById('splash'); if (s) s.classList.add('gone'); }, 5000);</script>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="native-notifications.js"></script>
+  <script type="module" src="native-shell.js"></script>
+  <script type="module" src="analytics.js"></script>
+</body>
+</html>

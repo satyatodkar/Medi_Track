@@ -1,0 +1,16 @@
+{
+  "name": "MediTrack - Medicine Reminder",
+  "short_name": "MediTrack",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f8f7",
+  "theme_color": "#176b60",
+  "icons": [
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
