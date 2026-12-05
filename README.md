@@ -1,4 +1,4 @@
-# MediTrack Android
+# MediTrack
 
 MediTrack is a medicine reminder and tracking app built by wrapping the
 MediTrack website in a native Android shell using **Capacitor**. It is
